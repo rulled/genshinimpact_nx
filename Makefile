@@ -25,14 +25,15 @@ BUILD    := build_nx
 SOURCES  := source
 INCLUDES := source
 
-# Keep this SDK self-contained.  libvulkan.a is a GNU ld GROUP script over its
-# private archives, so the complete lib directory has to remain together.
-NVK_SWITCH_SDK := $(TOPDIR)/vendor/mesa-26.1.5-switch-vulkan-sdk
-ifeq ($(wildcard $(NVK_SWITCH_SDK)/share/nvk-switch/nvk-switch.mk),)
-$(error "Missing vendored Mesa/NVK SDK at $(NVK_SWITCH_SDK)")
+# Mesa Switch SDK (Mesa 26.2.3 with native NVK GM20B Horizon backend)
+MESA_SDK_ROOT ?= $(TOPDIR)/vendor/mesa-switch-sdk
+ifeq ($(wildcard $(MESA_SDK_ROOT)/lib/libvulkan.a),)
+$(error "Missing Mesa Switch SDK at $(MESA_SDK_ROOT)")
 endif
-include $(NVK_SWITCH_SDK)/share/nvk-switch/nvk-switch.mk
 
+NVK_SWITCH_CPPFLAGS := -I$(MESA_SDK_ROOT)/include -DVK_USE_PLATFORM_VI_NN
+NVK_SWITCH_LDFLAGS  := -L$(MESA_SDK_ROOT)/lib
+NVK_SWITCH_LIBS     := -Wl,--start-group $(MESA_SDK_ROOT)/lib/librust_all.a -lvulkan -lexpat -lz -lzstd -lnx -lstdc++ -lm -Wl,--end-group
 ARCH := -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
 
 # VK_USE_PLATFORM_ANDROID_KHR exposes the Android WSI types consumed by the
@@ -55,7 +56,7 @@ LDFLAGS   = -specs=$(DEVKITPRO)/libnx/switch.specs $(ARCH) \
 # the remaining runtime libraries are declared by NVK_SWITCH_LIBS.
 LIBS := -lSDL2 -lcurl $(NVK_SWITCH_LIBS)
 
-LIBDIRS := $(PORTLIBS) $(LIBNX)
+LIBDIRS := $(MESA_SDK_ROOT) $(PORTLIBS) $(LIBNX)
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 export OUTPUT  := $(CURDIR)/$(TARGET)

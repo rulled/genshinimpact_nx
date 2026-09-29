@@ -13,3 +13,4 @@ build_nx/
 .build-tmp/
 build/
 sd_bundle/
+vendor/

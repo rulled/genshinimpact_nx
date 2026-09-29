@@ -985,3 +985,90 @@ __attribute__((weak)) EGLBoolean eglSurfaceAttrib(
   EGLDisplay display, EGLSurface surface, EGLint attribute, EGLint value) {
   return nx_eglSurfaceAttrib_stub(display, surface, attribute, value);
 }
+
+__attribute__((weak)) EGLDisplay eglGetDisplay(EGLNativeDisplayType display_id) {
+  return nx_eglGetDisplay_stub(display_id);
+}
+
+__attribute__((weak)) EGLDisplay eglGetPlatformDisplay(EGLenum platform, void *native_display, const EGLAttrib *attrib_list) {
+  (void)platform; (void)attrib_list;
+  return nx_eglGetDisplay_stub((EGLNativeDisplayType)native_display);
+}
+
+__attribute__((weak)) EGLBoolean eglInitialize(EGLDisplay display, EGLint *major, EGLint *minor) {
+  return nx_eglInitialize_stub(display, major, minor);
+}
+
+__attribute__((weak)) EGLBoolean eglTerminate(EGLDisplay display) {
+  return nx_eglTerminate_stub(display);
+}
+
+__attribute__((weak)) __eglMustCastToProperFunctionPointerType eglGetProcAddress(const char *name) {
+  return nx_eglGetProcAddress_stub(name);
+}
+
+__attribute__((weak)) EGLBoolean eglChooseConfig(EGLDisplay display, const EGLint *attributes, EGLConfig *configs, EGLint config_size, EGLint *config_count) {
+  return nx_eglChooseConfig_stub(display, attributes, configs, config_size, config_count);
+}
+
+__attribute__((weak)) EGLBoolean eglGetConfigAttrib(EGLDisplay display, EGLConfig config, EGLint attribute, EGLint *value) {
+  return nx_eglGetConfigAttrib_stub(display, config, attribute, value);
+}
+
+__attribute__((weak)) EGLContext eglCreateContext(EGLDisplay display, EGLConfig config, EGLContext share_context, const EGLint *attrib_list) {
+  return nx_eglCreateContext_stub(display, config, share_context, attrib_list);
+}
+
+__attribute__((weak)) EGLBoolean eglDestroyContext(EGLDisplay display, EGLContext context) {
+  return nx_eglDestroyContext_stub(display, context);
+}
+
+__attribute__((weak)) EGLSurface eglCreatePbufferSurface(EGLDisplay display, EGLConfig config, const EGLint *attrib_list) {
+  return nx_eglCreatePbufferSurface_stub(display, config, attrib_list);
+}
+
+__attribute__((weak)) EGLSurface eglCreateWindowSurface(EGLDisplay display, EGLConfig config, EGLNativeWindowType native_window, const EGLint *attrib_list) {
+  return nx_eglCreateWindowSurface_stub(display, config, native_window, attrib_list);
+}
+
+__attribute__((weak)) EGLBoolean eglDestroySurface(EGLDisplay display, EGLSurface surface) {
+  return nx_eglDestroySurface_stub(display, surface);
+}
+
+__attribute__((weak)) EGLBoolean eglMakeCurrent(EGLDisplay display, EGLSurface draw, EGLSurface read, EGLContext context) {
+  return nx_eglMakeCurrent_stub(display, draw, read, context);
+}
+
+__attribute__((weak)) EGLBoolean eglSwapBuffers(EGLDisplay display, EGLSurface surface) {
+  return nx_eglSwapBuffers_stub(display, surface);
+}
+
+__attribute__((weak)) EGLBoolean eglSwapInterval(EGLDisplay display, EGLint interval) {
+  return nx_eglSwapInterval_stub(display, interval);
+}
+
+__attribute__((weak)) EGLBoolean eglWaitNative(EGLint engine) {
+  (void)engine;
+  return EGL_TRUE;
+}
+
+__attribute__((weak)) EGLBoolean eglWaitGL(void) {
+  return EGL_TRUE;
+}
+
+__attribute__((weak)) EGLBoolean eglBindAPI(EGLenum api) {
+  (void)api;
+  return EGL_TRUE;
+}
+
+__attribute__((weak)) EGLenum eglQueryAPI(void) {
+  return EGL_OPENGL_ES_API;
+}
+
+__attribute__((weak)) const char *eglQueryString(EGLDisplay display, EGLint name) {
+  return nx_eglQueryString_stub(display, name);
+}
+
+__attribute__((weak)) EGLint eglGetError(void) {
+  return nx_eglGetError_stub();
+}
